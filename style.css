@@ -1,0 +1,34 @@
+:root {
+    --box-size: 20px; 
+}
+
+/* TESTING BUTTON */
+.button-test {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding-top: 60px;
+}
+
+.button-test button {
+    width: 500px;
+}
+
+.grids {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 960px;
+    max-height: 960px;
+    padding: 80px;
+
+}
+
+.grids div {
+    background-color: #ccc;
+    flex: 0 0 var(--box-size);
+    aspect-ratio: 1 / 1;
+    border: 1px solid;
+    text-align: center;
+    box-sizing: border-box;
+}
