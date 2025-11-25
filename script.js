@@ -1,28 +1,46 @@
 const gridSize = 960; // total size of the full grid in px
+const squareColor = "#FF0000";
 
 
-// Functions
+// --- Utility Functions ---
 
 // Returns the percent of a box's width with respect to the entire grid's width
-function getBoxSize(n) {
+function getBoxPercentage(n) {
     return (100 / n);
 }
 
+
+// --- Functions ---
+
 // Creating n x n Grids
-function createGrid(boxSize) {
+function createGrid(n) {
     const grids = document.querySelector(".grids");
 
-    for (let i = 0; i < 256; i++) {
+    const squares = n * n;
+    for (let i = 0; i < squares; i++) {
         const square = document.createElement("div");
-        square.textContent = boxSize; // Content = boxSize for Test purposes
+        square.classList.add('square');
         grids.appendChild(square);
     } 
 }
 
+// --- Implementation ---
+
 // Testing user input for grids
-const squaresWidthTest = prompt("Enter the square rows and columns");
-boxSize = getBoxSize(squaresWidthTest);
-createGrid(boxSize);
+const squaresWidthTest = prompt("Enter the square rows and columns"); 
+const boxSize = getBoxPercentage(squaresWidthTest);
 
 // Setting box size in CSS
 document.documentElement.style.setProperty("--box-size", `${boxSize}%`);
+
+// Creating Grids
+createGrid(squaresWidthTest);
+const grids = document.querySelectorAll(".square");
+
+
+// Color Hover Effect
+grids.forEach((square) => {
+    square.addEventListener("mouseover", () => {
+        square.style.backgroundColor = squareColor;
+    })
+})
