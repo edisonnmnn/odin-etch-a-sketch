@@ -3,7 +3,7 @@
 }
 
 /* TESTING BUTTON */
-.button-test {
+.button {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -11,16 +11,20 @@
     padding-top: 60px;
 }
 
-.button-test button {
-    width: 500px;
+.button button {
+    width: 300px;
+    height: 100px;
+    font-size: 30px;
 }
 
 .grids {
     display: flex;
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
     width: 960px;
     height: 960px;
-    padding: 80px;
+    margin: 60px auto;
 }
 
 .square {

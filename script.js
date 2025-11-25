@@ -14,6 +14,11 @@ function randomColor() {
 }
 
 
+// --- DOM References ---
+
+const btnElem = document.querySelector("button");
+
+
 // --- Functions ---
 
 // Creating n x n Grids
@@ -30,22 +35,36 @@ function createGrid(n) {
 
 // --- Implementation ---
 
-// Testing user input for grids
-const squaresWidthTest = prompt("Enter the square rows and columns"); 
-const boxSize = getBoxPercentage(squaresWidthTest);
+// Reset Button for new empty grid
+btnElem.addEventListener("click", () => {  
+    
+    // Delete old grids if they exist
+    const oldGrids = document.querySelectorAll(".square");
+    if (oldGrids.length > 0) {
+        oldGrids.forEach((square) => {
+            square.remove();
+        })
+    }
 
-// Setting box size in CSS
-document.documentElement.style.setProperty("--box-size", `${boxSize}%`);
+    let squaresWidth;
+    do {
+        squaresWidth = parseInt(prompt("Enter the square rows and columns (max 100):"));
+    } while (squaresWidth > 100 || isNaN(squaresWidth));
+    
+    const boxSize = getBoxPercentage(squaresWidth);
 
-// Creating Grids
-createGrid(squaresWidthTest);
-const grids = document.querySelectorAll(".square");
+    // Setting box size in CSS
+    document.documentElement.style.setProperty("--box-size", `${boxSize}%`);
 
+    // Creating Grids
+    createGrid(squaresWidth);
 
-// Color Hover Effect
-grids.forEach((square) => {
-    square.addEventListener("mouseover", () => {
-        color = randomColor();
-        square.style.backgroundColor = color;
+    // Color Hover Effect
+    const grids = document.querySelectorAll(".square");
+    grids.forEach((square) => {
+        square.addEventListener("mouseover", () => {
+            const color = randomColor();
+            square.style.backgroundColor = color;
+        })
     })
 })
