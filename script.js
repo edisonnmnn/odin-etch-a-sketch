@@ -1,5 +1,4 @@
 const gridSize = 960; // total size of the full grid in px
-const squareColor = "#FF0000";
 
 
 // --- Utility Functions ---
@@ -7,6 +6,11 @@ const squareColor = "#FF0000";
 // Returns the percent of a box's width with respect to the entire grid's width
 function getBoxPercentage(n) {
     return (100 / n);
+}
+
+// Returns a random RGB Value
+function randomColor() {
+    return "#" + Math.floor(Math.random() * 0xFFFFFF).toString(16).padStart(6, '0'); 
 }
 
 
@@ -41,6 +45,7 @@ const grids = document.querySelectorAll(".square");
 // Color Hover Effect
 grids.forEach((square) => {
     square.addEventListener("mouseover", () => {
-        square.style.backgroundColor = squareColor;
+        color = randomColor();
+        square.style.backgroundColor = color;
     })
 })
